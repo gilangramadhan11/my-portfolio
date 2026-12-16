@@ -78,7 +78,7 @@ export default function Hero() {
             <div className="relative w-full h-full">
               {/* Masukkan file foto profil kamu di folder public/profile.jpg */}
               <Image
-                src="/profile1.png"
+                src="/foto1.png"
                 alt="Gilang Ramadhan"
                 fill
                 priority
