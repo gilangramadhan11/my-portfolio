@@ -21,6 +21,7 @@ const navLinks: NavLink[] = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,6 +33,31 @@ export default function Navbar() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "-40% 0px -50% 0px",
+        threshold: 0,
+      }
+    );
+
+    navLinks.forEach((link) => {
+      const id = link.href.replace("#", "");
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
 
   return (
     <header
@@ -50,16 +76,33 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="relative px-4 py-2 text-sm font-medium text-neutral-800 hover:text-indigo-400 group transition-all duration-300"
-              >
-                {link.name}
-                <span className="absolute left-4 right-4 -bottom-0.5 h-0.5 bg-indigo-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const sectionId = link.href.replace("#", "");
+              const isActive = activeSection === sectionId;
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => {
+                    setActiveSection(sectionId);
+                    setIsMenuOpen(false);
+                  }}
+                  className={`relative px-4 py-2 text-sm font-medium group transition-all duration-300 ${
+                    isActive
+                      ? "text-indigo-500 font-semibold"
+                      : "text-neutral-800 hover:text-indigo-400"
+                  }`}
+                >
+                  {link.name}
+                  <span
+                    className={`absolute left-4 right-4 -bottom-0.5 h-0.5 bg-indigo-500 transition-transform origin-left duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  ></span>
+                </a>
+              );
+            })}
           </div>
 
           {/* Desktop Call to Action */}
@@ -85,19 +128,32 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Menu Mobile Dropdown */}
         {isMenuOpen && (
-          <div className="md:hidden mt-2 p-4 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-neutral-100 space-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="block px-4 py-2.5 text-sm font-medium text-neutral-800 hover:text-indigo-500 hover:bg-neutral-50 rounded-xl transition-all"
-              >
-                {link.name}
-              </a>
-            ))}
+          <div className="md:hidden bg-white border-t border-neutral-200 shadow-lg">
+            <div className="flex flex-col px-4 py-3 space-y-1">
+              {navLinks.map((link) => {
+                const sectionId = link.href.replace("#", "");
+                const isActive = activeSection === sectionId;
+
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => {
+                      setActiveSection(sectionId);
+                      setIsMenuOpen(false); // Otomatis tutup menu setelah diklik
+                    }}
+                    className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+                      isActive
+                        ? "bg-indigo-50 text-indigo-600 font-semibold border-l-4 border-indigo-500"
+                        : "text-neutral-800 hover:bg-neutral-50 hover:text-indigo-500"
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
             <a
               href="#contact"
               onClick={() => setIsMenuOpen(false)}
@@ -105,6 +161,7 @@ export default function Navbar() {
             >
               Let's talk 👋
             </a>
+            </div>
           </div>
         )}
       </nav>

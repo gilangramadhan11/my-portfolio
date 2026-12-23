@@ -53,7 +53,7 @@ const projects: Project[] = [
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="scroll-mt-16 py-20 px-4 bg-neutral-50">
+    <section id="portfolio" className="scroll-mt-6 py-20 px-4 bg-neutral-50">
       <div className="max-w-7xl mx-auto space-y-12">
         
         {/* Header Section */}

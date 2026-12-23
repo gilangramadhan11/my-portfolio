@@ -36,7 +36,7 @@ const educationList: EducationItem[] = [
 
 export default function Education() {
   return (
-    <section id="education" className="scroll-mt-16 py-20 px-4 bg-neutral-100">
+    <section id="education" className="scroll-mt-6 py-20 px-4 bg-neutral-100">
       <div className="max-w-5xl mx-auto space-y-12">
         
         {/* Header Section */}

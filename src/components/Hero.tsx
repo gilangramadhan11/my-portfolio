@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Hero() {
   return (
-    <section id="home" className="scroll-mt-16 pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-neutral-50">
+    <section id="home" className="scroll-mt-6 pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-neutral-50">
     <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e5e5_1px,transparent_1px),linear-gradient(to_bottom,#e5e5e5_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-70"></div>
       <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-12">
         
