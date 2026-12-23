@@ -19,7 +19,7 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 px-4 bg-neutral-50">
+    <section id="experience" className="scroll-mt-16 py-20 px-4 bg-neutral-50">
       <div className="max-w-5xl mx-auto space-y-12">
         
         {/* Header Section */}

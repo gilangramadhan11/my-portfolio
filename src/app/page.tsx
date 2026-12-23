@@ -9,7 +9,7 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main lang="id" className="min-h-screen bg-white scroll-smooth">
       <Hero />
       <About />
       <Portfolio />

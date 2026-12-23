@@ -56,7 +56,7 @@ const socialLinks: SocialItem[] = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-20 px-4 bg-white border-t border-neutral-100">
+    <section id="contact" className="scroll-mt-16 py-20 px-4 bg-white border-t border-neutral-100">
       <div className="max-w-4xl mx-auto space-y-12 text-center">
         
         {/* Header Section */}

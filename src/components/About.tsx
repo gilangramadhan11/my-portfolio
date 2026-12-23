@@ -26,7 +26,7 @@ const skillCategories: SkillCategory[] = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20 px-4 bg-neutral-100">
+    <section id="about" className="scroll-mt-16 py-20 px-4 bg-neutral-100">
       <div className="max-w-7xl mx-auto space-y-16">
         
         {/* Header Section */}
