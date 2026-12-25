@@ -14,41 +14,41 @@ interface Project {
 
 const projects: Project[] = [
   {
-    id: "1",
+  id: "1",
+  title: "CCTV Findings Monitoring & Reporting App",
+  description: "Sistem Pelaporan Pelanggaran Berbasis CCTV adalah aplikasi web yang dirancang untuk memantau, mendokumentasikan, dan melaporkan pelanggaran secara terpusat menggunakan bukti visual dari kamera CCTV. Aplikasi ini memudahkan proses pencatatan laporan, verifikasi bukti, hingga pemantauan status tindak lanjut secara cepat dan terstruktur",
+  image: "/portfolio/hc_dashboard.png",
+  techStack: ["PHP Native", "HTML", "CSS", "JavaScript", "Bootstrap CSS", "MySQL"],
+  demoUrl: "https://cctv-findings.gilangdev.my.id/", 
+  githubUrl: "https://github.com/gilangramadhan11/cctv-findings.git",
+  },
+  {
+    id: "2",
     title: "Admin Dashboard Football News",
     description: "Dashboard manajemen konten untuk mengelola artikel berita sepak bola, kategori liga, serta integrasi API berita real-time.",
     image: "/portfolio/admin_dashboard_football.png", 
     techStack: ["Laravel", "Tailwind CSS", "MySQL"],
-    demoUrl: "https://footballnews-production.up.railway.app/",
-    githubUrl: "#",
+    demoUrl: "https://admin-bola.gilangdev.my.id/",
+    githubUrl: "https://github.com/gilangramadhan11/football_news.git",
   },
   {
-    id: "2",
+    id: "3",
     title: "Football News Web Application",
     description: "Platform berita sepak bola modern dengan manajemen artikel interaktif dan integrasi RESTful API.",
     image: "/portfolio/frontend_football.png", 
     techStack: ["React", "Next.js", "Tailwind CSS", "Laravel API"],
-    demoUrl: "https://football-news-web-five.vercel.app/",
-    githubUrl: "#",
+    demoUrl: "https://berita-bola.gilangdev.my.id/",
+    githubUrl: "https://github.com/gilangramadhan11/football_news_web.git",
   },
   {
-    id: "3",
+    id: "4",
     title: "Inventory Management System",
     description: "Aplikasi pencatatan stok barang dengan fitur pelacakan barang masuk/keluar, dan dashboard analitik berbasis grafik.",
     image: "/portfolio/inventory.PNG",
     techStack: ["Vue 3", "Tailwind CSS", "Supabase"],
-    demoUrl: "https://e-commerce-pc-hardware.vercel.app/",
-    githubUrl: "#",
-  },
-  {
-  id: "4",
-  title: "Personal Portfolio Website",
-  description: "Website portofolio interaktif dan responsif yang dibangun untuk menampilkan profil, keahlian, dan hasil karya web development",
-  image: "/portfolio/portfolio.png",
-  techStack: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
-  demoUrl: "https://my-portfolio-phi-drab-17.vercel.app/", 
-  githubUrl: "#",
-}
+    demoUrl: "https://pc-inventory.gilangdev.my.id/",
+    githubUrl: "https://github.com/gilangramadhan11/e-commerce_pc_hardware.git",
+  }
 ];
 
 export default function Portfolio() {

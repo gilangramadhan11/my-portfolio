@@ -13,7 +13,7 @@ const experiences: ExperienceItem[] = [
     id: "1",
     companyName: "PT. Kaldu Sari Nabati Indonesia",
     logo: "/Nabati.png", // Simpan logo di public/experience/
-    websiteUrl: "https://www.nabatigroup.com/",
+    websiteUrl: "https://cctv-findings.gilangdev.my.id/",
   },
 ];
 
