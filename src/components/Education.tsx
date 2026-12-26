@@ -29,7 +29,7 @@ const educationList: EducationItem[] = [
     location: "Indonesia",
     period: "2012 - 2015",
     description:
-      "Mempelajari dasar-dasar jaringan komputer, pemrograman dasar, dan sistem operasi.",
+      "Mempelajari dasar-dasar jaringan komputer, instalasi hardware dan software, pemrograman dasar, dan sistem operasi.",
     logo: "/logosmk.png",
   },
 ];
