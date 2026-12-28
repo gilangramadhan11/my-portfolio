@@ -77,16 +77,13 @@ export default function AiAssistant() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 z-50 sm:bottom-5 sm:right-5">
       {isOpen && (
-        <div className="mb-3 flex h-[430px] w-[340px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-[370px]">
+        <div className="fixed inset-x-3 bottom-32 flex h-[70dvh] max-h-[500px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:static sm:inset-auto sm:mb-3 sm:h-[430px] sm:w-[370px]">
           {/* Header */}
           <div className="flex items-center justify-between bg-indigo-600 px-4 py-3 text-white">
             <div>
               <p className="text-sm font-semibold">Gilang AI Assistant</p>
-              <p className="text-[11px] text-indigo-100">
-                Powered by Gemini • gilangdev.my.id
-              </p>
             </div>
             <button
               type="button"
@@ -147,12 +144,12 @@ export default function AiAssistant() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Tanya soal proyek atau skill..."
               disabled={isLoading}
-              className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500"
+              className="flex-1 rounded-xl border text-base border-slate-300 px-3 py-2 sm:text-sm text-slate-800 outline-none focus:border-indigo-500"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="shrink-0 rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               Kirim
             </button>
