@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
+import AiAssistant from "@/components/AiAssistant";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="antialiased bg-neutral-50 text-neutral-100">
         <Navbar />
-        
+        <AiAssistant />
         {children}
       </body>
     </html>
