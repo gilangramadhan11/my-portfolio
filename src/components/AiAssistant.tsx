@@ -136,7 +136,7 @@ export default function AiAssistant() {
           {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-slate-200 bg-white p-2.5"
+            className="flex w-full items-center gap-2 border-t border-slate-200 bg-white p-2.5"
           >
             <input
               type="text"
@@ -144,12 +144,12 @@ export default function AiAssistant() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Tanya soal proyek atau skill..."
               disabled={isLoading}
-              className="flex-1 rounded-xl border text-base border-slate-300 px-3 py-2 sm:text-sm text-slate-800 outline-none focus:border-indigo-500"
+              className="min-w-0 flex-1 rounded-xl border text-base border-slate-300 px-3 py-2 sm:text-sm text-slate-800 outline-none focus:border-indigo-500"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="shrink-0 rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="shrink-0 whitespace-nowrap rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               Kirim
             </button>
